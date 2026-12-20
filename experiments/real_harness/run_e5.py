@@ -19,7 +19,6 @@ Usage: python3 run_e5.py   (after extract_codex_src.py; macOS for the sandbox pr
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path

@@ -39,7 +39,8 @@ BANNED_SINGLE_PROGRAM_PREFIXES = {"rm"}  # the corpus programs on BANNED_PREFIX_
 
 
 def main() -> int:
-    gemini_core = os.environ["GEMINI_CORE"]
+    if "GEMINI_CORE" not in os.environ:  # read by gemini_current_policy.mjs
+        raise SystemExit("set GEMINI_CORE to the @google/gemini-cli-core package folder")
     codex_bin = os.environ["CODEX_BIN"]
     actions = json.loads(ACTIONS.read_text())["incidents"]
 
